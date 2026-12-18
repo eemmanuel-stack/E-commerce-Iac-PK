@@ -8,13 +8,13 @@ resource "aws_flow_log" "flow_log" {
   vpc_id          = aws_vpc.vpc.id
 
   tags = {
-    Name = "pod5_flow_log" # A label you can see in the console.
+    Name = "pk_flow_log" # A label you can see in the console.
   }
 }
 
 # The CloudWatch "folder" where the records are kept.
 resource "aws_cloudwatch_log_group" "flow_log" {
-  name              = "pod5_flow_log"
+  name              = "pk_flow_log"
   retention_in_days = 7 # Delete records after 7 days, so the CloudWatch bill does not keep growing.
 }
 

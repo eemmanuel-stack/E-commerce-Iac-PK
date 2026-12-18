@@ -12,10 +12,10 @@ spec:
   ingressClassName: nginx
   tls:
     - hosts:
-        - argocd.pod5ecomm.store
+        - argocd.lumeaa.online
       secretName: argocd-server-tls
   rules:
-    - host: argocd.pod5ecomm.store
+    - host: argocd.lumeaa.online
       http:
         paths:
           - path: /

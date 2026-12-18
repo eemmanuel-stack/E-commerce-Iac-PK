@@ -17,9 +17,9 @@ terraform {
   # Remote state in S3 (encrypted, with S3-native state locking).
   # Backend blocks cannot use variables, so these values are set here directly.
   backend "s3" {
-    bucket       = "pod5-state-bucket-916657620282" #CHANGES WERE MADE BY HAND
+    bucket       = "pk-state-bucket-083127296656" #CHANGES WERE MADE BY HAND
     key          = "eks/terraform.tfstate"
-    region       = "eu-west-2"
+    region       = "us-east-1"
     encrypt      = true
     use_lockfile = true
   }

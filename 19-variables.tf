@@ -2,20 +2,20 @@
 variable "aws_region" {
   description = "AWS region to deploy into"
   type        = string
-  default     = "eu-west-2" #CHANGES WERE MADE BY HAND
+  default     = "us-east-1" #CHANGES WERE MADE BY HAND
 }
 
 variable "cluster_name" {
   description = "Name of the EKS cluster; also used as a prefix for related resources"
   type        = string
-  default     = "POD5-eks" #CHANGES WERE MADE
+  default     = "PK-eks" #CHANGES WERE MADE
 }
 
 # ---- Networking ----
 variable "vpc_name" {
   description = "Name tag of the VPC"
   type        = string
-  default     = "POD5-vpc" #CHANGES WERE MADE
+  default     = "PK-vpc" #CHANGES WERE MADE
 }
 
 variable "vpc_cidr" {
@@ -68,7 +68,7 @@ variable "cluster_endpoint_public_access_cidrs" {
 variable "cluster_admin_arns" {
   description = "Extra IAM users/roles that get cluster-admin. The identity that runs terraform apply (the GitHub OIDC role) is admin automatically, so do NOT list it here."
   type        = list(string)
-  default     = ["arn:aws:iam::916657620282:user/pod5-oidc-project"] #CHANGES WERE MADE BY HAND
+  default     = ["arn:aws:iam::083127296656:user/project-user"] #CHANGES WERE MADE BY HAND
 }
 
 # ---- Worker nodes ----
@@ -111,7 +111,7 @@ variable "node_max_size" {
 variable "key_pair_name" {
   description = "Name of the EC2 key pair (private key is written to <name>.pem)"
   type        = string
-  default     = "POD5-eks-key" #CHANGES WERE MADE
+  default     = "PK-eks-key" #CHANGES WERE MADE
 }
 
 # ---- Helm chart versions ----
@@ -161,14 +161,14 @@ variable "letsencrypt_server" {
 variable "letsencrypt_email" {
   description = "Optional contact email for the Let's Encrypt account"
   type        = string
-  default     = "whoami.iamubuntu@gmail.com" #CHANGES WERE MADE BY HAND
+  default     = "eewereoke@gmail.com" #CHANGES WERE MADE BY HAND
 }
 
 # ---- Argo CD ----
 variable "argocd_hostname" {
   description = "Public hostname for the Argo CD UI (must match manifests/argocd-ingress.yaml)"
   type        = string
-  default     = "argocd.pod5ecomm.store" #CHANGES WERE MADE BY HAND
+  default     = "argocd.lumeaa.online" #CHANGES WERE MADE BY HAND
 }
 
 # ---- EFS ----
@@ -182,7 +182,7 @@ variable "efs_transition_to_ia" {
 variable "kubeconfig_bucket" {
   description = "S3 bucket where the admin kubeconfig is uploaded"
   type        = string
-  default     = "pod5-state-bucket-916657620282" #TERRAFORM WILL CREATE THIS BUCKET, SO CHANGE THE NAME TO SOMETHING UNIQUE IF YOU WANT TO DEPLOY YOUR OWN CLUSTER
+  default     = "kubeconfig-bucket-083127296656" #TERRAFORM WILL CREATE THIS BUCKET, SO CHANGE THE NAME TO SOMETHING UNIQUE IF YOU WANT TO DEPLOY YOUR OWN CLUSTER
 }
 
 variable "kubeconfig_s3_key" {
